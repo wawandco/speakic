@@ -12,7 +12,6 @@ export default function TabNavigator() {
   const tabThirdPartyConstant = constants.HomeNavigator.TabThirdParty
   const tabCustomConstant = constants.HomeNavigator.TabCustom
 
-
   function getTabBarIcon(route: any, size: number, color: string) {
     switch (route.name) {
       case tabCustomConstant.name:
@@ -28,10 +27,10 @@ export default function TabNavigator() {
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
-          headerShown: true,
-          tabBarLabelStyle: { fontSize: 14 },
+          headerShown: false,
+          // tabBarLabelStyle: { fontSize: 14 },
           /// IF TITLE DEFINED, NAME FROM Tab.Screen IS NOT SHOWN IN HEADER
-          title: "",
+          // title: "",
           tabBarIcon: ({ focused, color, size }) =>
             getTabBarIcon(route, size, color)
         })}

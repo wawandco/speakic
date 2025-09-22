@@ -12,6 +12,9 @@
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A12F816ABCA9630BA8600822 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		D2B4CF0B2E7B58C60042A25C /* SpeechModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2B4CF0A2E7B58C60042A25C /* SpeechModule.swift */; };
+		D2B4CF0D2E7B58F50042A25C /* SpeechModule.m in Sources */ = {isa = PBXBuildFile; fileRef = D2B4CF0C2E7B58F50042A25C /* SpeechModule.m */; };
+		D2B4CF112E7C4C720042A25C /* Speakic-Bridging-Header.h in Sources */ = {isa = PBXBuildFile; fileRef = D2B4CF102E7C4C640042A25C /* Speakic-Bridging-Header.h */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +28,9 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Speakic/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Speakic/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		D212150A2E789F0200FB7B53 /* Speakic.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = Speakic.entitlements; path = Speakic/Speakic.entitlements; sourceTree = "<group>"; };
+		D2B4CF0A2E7B58C60042A25C /* SpeechModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechModule.swift; sourceTree = "<group>"; };
+		D2B4CF0C2E7B58F50042A25C /* SpeechModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpeechModule.m; sourceTree = "<group>"; };
+		D2B4CF102E7C4C640042A25C /* Speakic-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Speakic-Bridging-Header.h"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -43,6 +49,9 @@
 		13B07FAE1A68108700A75B9A /* Speakic */ = {
 			isa = PBXGroup;
 			children = (
+				D2B4CF102E7C4C640042A25C /* Speakic-Bridging-Header.h */,
+				D2B4CF0C2E7B58F50042A25C /* SpeechModule.m */,
+				D2B4CF0A2E7B58C60042A25C /* SpeechModule.swift */,
 				D212150A2E789F0200FB7B53 /* Speakic.entitlements */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
@@ -133,7 +142,7 @@
 				LastUpgradeCheck = 1210;
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
-						LastSwiftMigration = 1120;
+						LastSwiftMigration = 1640;
 					};
 				};
 			};
@@ -248,7 +257,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D2B4CF112E7C4C720042A25C /* Speakic-Bridging-Header.h in Sources */,
+				D2B4CF0D2E7B58F50042A25C /* SpeechModule.m in Sources */,
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
+				D2B4CF0B2E7B58C60042A25C /* SpeechModule.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -279,6 +291,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = Speakic;
+				SWIFT_OBJC_BRIDGING_HEADER = "Speakic-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -308,6 +321,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = Speakic;
+				SWIFT_OBJC_BRIDGING_HEADER = "Speakic-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
