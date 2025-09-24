@@ -1,47 +1,63 @@
+import { Text, TouchableOpacity, FlatList, View, PermissionsAndroid, Platform } from "react-native";
 import { useState, useEffect } from "react";
-import { Text, StyleSheet, StatusBar, TouchableOpacity, useColorScheme, FlatList, View } from "react-native";
-import DeviceInfo from "react-native-device-info";
-import { useSafeAreaInsets, SafeAreaView } from "react-native-safe-area-context";
-import { Speech } from '../../native/SpeechModule';
-import LinearGradient from "react-native-linear-gradient";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Speech } from '../../native/SpeechModule/NativeSpeechModule';
 import { Icons } from "../../utils/icons";
+import { useStyles } from "../styles";
+import DeviceInfo from "react-native-device-info";
+import LinearGradient from "react-native-linear-gradient";
 
 export default function CustomScreen() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const styles = useStyles()
   const insets = useSafeAreaInsets();
   const [started, setStarted] = useState(false);
   const [transcript, setTranscript] = useState("");
-  const [transcriptList, setTranscriptList] = useState([
-    'I want to be the best Pokemon trainer',
-    'this is another text kinda large just to check linebreak'
-  ]);
+  const [transcriptList, setTranscriptList] = useState<string[]>([]);
   const [isEmulator, setIsEmulator] = useState<boolean | null>(null);
 
+  async function requestMicPermission() {
+    if (Platform.OS === 'android') {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+        {
+          title: 'Microphone Permission',
+          message: 'We need access to your microphone to recognize speech.',
+          buttonPositive: 'OK',
+        }
+      );
+      return granted === PermissionsAndroid.RESULTS.GRANTED;
+    }
+    return true;
+  }
+
   const stopListening = async () => {
-    console.log("stopListening --->");
 
     if (isEmulator) {
       setStarted(false)
       return
     }
 
-    Speech.stopListening();
-    setStarted(false);
+    setTimeout(() => {
+      Speech.stopListening();
+      setStarted(false);
+    }, 1000)
   };
 
   const startListening = async () => {
-    console.log("startListening --->");
+    const hasPermission = await requestMicPermission();
+    if (Platform.OS === 'android' && !hasPermission) {
+      return
+    }
+
+    if (started) return
 
     if (isEmulator) {
       setStarted(true);
       return
     }
 
-    if (started) return
-
     Speech.startListening(
       (t) => {
-        console.log("Transcript:", t)
         setTranscript(t);
         setStarted(true);
       },
@@ -49,9 +65,7 @@ export default function CustomScreen() {
     );
   };
 
-
   const speak = (item: string) => {
-    console.log("speak --->", item);
     if (item) {
       Speech.speak(item);
     }
@@ -81,10 +95,6 @@ export default function CustomScreen() {
       </View>
     )
   }
-
-  useEffect(() => {
-    console.log("Is started: ", started);
-  }, [started]);
 
   useEffect(() => {
     const checkEmulator = async () => {
@@ -136,65 +146,3 @@ export default function CustomScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#00ddff09'
-  },
-  headerTranscriptWrapper: {
-    alignItems: 'center',
-    marginBottom: 8
-  },
-  headerTranscriptText: {
-    fontSize: 14,
-    color: "#7e7e7ecf",
-  },
-  transcriptWrapper: {
-    padding: 8,
-    marginHorizontal: 22,
-    backgroundColor: '#00ddff20',
-
-    borderWidth: 1,
-    borderColor: '#00ddff',
-    borderRadius: 8,
-  },
-  transcript: {
-    fontSize: 18,
-    color: '#7e7e7eff',
-  },
-  emptyTranscriptWrapper: { alignSelf: 'center' },
-  emptyTranscriptText: {
-    fontSize: 18,
-    color: "#7e7e7ecf",
-  },
-  micButtonWrapper: {
-    position: 'absolute',
-    alignSelf: 'center',
-    bottom: 0,
-    alignContent: 'center',
-    alignItems: 'center',
-    width: '100%',
-  },
-  micButton: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: "#4ac3ff",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: '#00aaff',
-  },
-  micButtonActive: {
-    backgroundColor: "#ff7675",
-    borderWidth: 1,
-    borderColor: '#ff6a6aff',
-  },
-  micDescriptionText: {
-    fontSize: 16,
-    color: "#252525ff",
-    fontWeight: "600",
-    textAlign: 'center',
-  },
-});

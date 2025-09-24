@@ -1,7 +1,6 @@
 import { NativeModules, NativeEventEmitter, EmitterSubscription } from 'react-native';
-
 const { SpeechModule } = NativeModules;
-const speechEvents = new NativeEventEmitter(SpeechModule);
+const speechEvents = new NativeEventEmitter(NativeModules.SpeechModule);
 
 let resultSub: EmitterSubscription | null = null;
 let errorSub: EmitterSubscription | null = null;
@@ -12,7 +11,6 @@ export const Speech = {
   },
 
   startListening(onResult: (t: string) => void, onError?: (msg: string) => void) {
-    // Clean old listeners if already active
     if (resultSub) resultSub.remove();
     if (errorSub) errorSub.remove();
 
