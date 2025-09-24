@@ -27,8 +27,8 @@ export default function TabNavigator() {
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
-          headerShown: false,
-          // tabBarLabelStyle: { fontSize: 14 },
+          headerShown: true,
+          tabBarLabelStyle: { fontSize: 14 },
           /// IF TITLE DEFINED, NAME FROM Tab.Screen IS NOT SHOWN IN HEADER
           // title: "",
           tabBarIcon: ({ focused, color, size }) =>
@@ -53,11 +53,11 @@ export default function TabNavigator() {
 export const constants = {
   HomeNavigator: {
     TabThirdParty: {
-      name: "ThirdParty",
-      label: "3rd Party",
+      name: "Third-party Implementation",
+      label: "Third-party",
     },
     TabCustom: {
-      name: "Custom",
+      name: "Custom Implementation",
       label: "Custom",
     },
   },
