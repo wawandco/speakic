@@ -7,7 +7,12 @@ import { Screen } from "../../components/Screen";
 export default function CustomScreen() {
   const [started, setStarted] = useState(false);
   const [transcript, setTranscript] = useState("");
-  const [transcriptList, setTranscriptList] = useState<string[]>([]);
+  const [transcriptList, setTranscriptList] = useState<string[]>([
+    "Hello, how are you?",
+    "This is a sample transcript.",
+    "You can tap on any of these to hear them spoken aloud.",
+    "React Native makes it easy to build mobile apps.",
+  ]);
   const [isEmulator, setIsEmulator] = useState<boolean | null>(null);
 
   async function requestMicPermission() {

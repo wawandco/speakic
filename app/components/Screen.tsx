@@ -61,7 +61,7 @@ export const Screen = (props: ScreenProperties) => {
         showsVerticalScrollIndicator={true}
       />
       <LinearGradient
-        colors={['#00ddff01', '#00ddff89']}
+        colors={['#00ddff01', '#005ab36b']}
         style={styles.micButtonWrapper}
       >
         <TouchableOpacity

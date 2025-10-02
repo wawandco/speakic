@@ -8,12 +8,12 @@
 import {
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
-import TabNavigator from './app/navigator/HomeNavigatorTab';
+import { AppNavigation } from './app/navigator/AppNavigation';
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <TabNavigator />
+      <AppNavigation />
     </SafeAreaProvider>
   );
 }
