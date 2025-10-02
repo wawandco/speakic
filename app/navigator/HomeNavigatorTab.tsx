@@ -28,10 +28,8 @@ export default function TabNavigator() {
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
-        headerShown: true,
+        headerShown: route.name !== tabLessonConstant.name,
         tabBarLabelStyle: { fontSize: 14 },
-        /// IF TITLE DEFINED, NAME FROM Tab.Screen IS NOT SHOWN IN HEADER
-        // title: "",
         tabBarIcon: ({ focused, color, size }) =>
           getTabBarIcon(route, size, color)
       })}

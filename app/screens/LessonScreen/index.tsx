@@ -1,8 +1,9 @@
-import { FlatList, PermissionsAndroid, Platform, Text, TouchableOpacity, View } from "react-native";
-import { useState, useEffect } from "react";
-import LinearGradient from "react-native-linear-gradient";
+import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import { useState } from "react";
 import { Icons } from '../../utils/icons';
 import { SvgProps } from "react-native-svg";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import LinearGradient from "react-native-linear-gradient";
 
 export interface Lesson {
   name: string;
@@ -192,10 +193,12 @@ export default function LessonScreen(props: LessonScreenProps) {
   };
 
   const [lessonList, setLessonList] = useState<Lesson[]>(lessons);
+  const insets = useSafeAreaInsets();
 
   const renderListItem = (index: number, item: Lesson) => {
     let statusColor = statusColorMap[item.status] || '#00ddff';
     let TopicIcon = topicIconMap[item.topic] || Icons.basicLesson;
+
     return (
       <TouchableOpacity
         key={index}
@@ -266,7 +269,7 @@ export default function LessonScreen(props: LessonScreenProps) {
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, paddingTop: insets.top }}>
       <FlatList
         data={lessonList}
         style={{ height: '100%' }}
