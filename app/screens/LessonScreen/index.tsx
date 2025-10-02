@@ -249,11 +249,12 @@ export default function LessonScreen(props: LessonScreenProps) {
               flexDirection: 'row',
               gap: 8,
               backgroundColor: statusColor,
-              padding: 4,
-              borderRadius: 4,
+              paddingHorizontal: 10,
+              paddingVertical: 4,
+              borderRadius: 14,
             }}>
               <Text style={{
-                fontSize: 14,
+                fontSize: 12,
                 color: 'white',
                 fontWeight: '600',
                 textTransform: 'capitalize',

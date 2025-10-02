@@ -186,7 +186,6 @@ export default function LessonDetailScreen(props: LessonDetailScreenProps) {
   );
 }
 
-
 const styles = StyleSheet.create({
   image: {
     height: 200,
