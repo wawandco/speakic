@@ -3,8 +3,8 @@ import React, { useState } from "react";
 import LinearGradient from "react-native-linear-gradient";
 import { Backgrounds, Icons } from '../../utils/icons';
 import { Lesson } from "../LessonScreen";
-import * as Progress from 'react-native-progress';
 import { Dropdown } from "react-native-element-dropdown";
+import { ProgressBar } from "../../components/ProgressBar/ProgressBar";
 
 interface LessonDetailScreenProps {
   Lesson?: Lesson
@@ -114,20 +114,7 @@ export default function LessonDetailScreen(props: LessonDetailScreenProps) {
             <Icons.book width={16} height={16} fill={'#646464ff'} />
             <Text style={{ fontSize: 14, color: '#646464ff', fontWeight: 400 }}>{item.items.length}</Text>
           </View>
-          <View style={{ flexDirection: 'row', gap: 4, alignItems: 'center', justifyContent: 'flex-end' }}>
-            <Text style={{ fontSize: 12, color: progressColor, fontWeight: 800 }}>
-              {Math.round(progress * 100)}%
-            </Text>
-            <Progress.Bar
-              progress={progress}
-              width={120}
-              height={10}
-              color={progressColor}
-              unfilledColor="#ddd"
-              borderWidth={0}
-              style={{ borderRadius: 5, height: 10 }}
-            />
-          </View>
+          <ProgressBar progress={progress} color={progressColor} />
         </View>
       </View>
     )

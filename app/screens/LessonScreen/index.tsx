@@ -4,6 +4,7 @@ import { Icons } from '../../utils/icons';
 import { SvgProps } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import LinearGradient from "react-native-linear-gradient";
+import { LessonCard } from "../../components/LessonCard/LessonCard";
 
 export interface Lesson {
   name: string;
@@ -196,76 +197,20 @@ export default function LessonScreen(props: LessonScreenProps) {
   const insets = useSafeAreaInsets();
 
   const renderListItem = (index: number, item: Lesson) => {
-    let statusColor = statusColorMap[item.status] || '#00ddff';
-    let TopicIcon = topicIconMap[item.topic] || Icons.basicLesson;
-
     return (
-      <TouchableOpacity
+      <LessonCard
         key={index}
-        style={{
-          paddingHorizontal: 16,
-          paddingVertical: 12,
-          marginHorizontal: 16,
-          backgroundColor: '#ffffff',
-          borderRadius: 8,
-        }}
-        onPress={() => { props?.navigation?.navigate('LessonDetail', { lesson: item }) }}>
-        <View style={{
-          justifyContent: 'flex-start',
-          alignItems: 'center',
-          flexDirection: 'row',
-          gap: 20
-        }}>
-          <TopicIcon width={32} height={32} fill={statusColor} stroke={statusColor + '20'} />
-          <View>
-            <Text style={{
-              fontSize: 18,
-              color: '#00000090',
-              textTransform: 'capitalize',
-              fontWeight: '600',
-            }}>
-              {item.name}
-            </Text>
-            <Text style={{
-              fontSize: 14,
-              color: '#7e7e7eff',
-              fontWeight: '600',
-              textTransform: 'capitalize',
-            }}>
-              {item.topic}
-            </Text>
-          </View>
-          <View style={{
-            flex: 1,
-            flexDirection: 'row',
-            alignContent: 'center',
-            justifyContent: 'flex-end',
-            alignItems: 'center',
-            gap: 12,
-          }}>
-            <View style={{
-              justifyContent: 'center',
-              alignItems: 'center',
-              flexDirection: 'row',
-              gap: 8,
-              backgroundColor: statusColor,
-              paddingHorizontal: 10,
-              paddingVertical: 4,
-              borderRadius: 14,
-            }}>
-              <Text style={{
-                fontSize: 12,
-                color: 'white',
-                fontWeight: '600',
-                textTransform: 'capitalize',
-              }}>
-                {item.status.replace('-', ' ')}
-              </Text>
-            </View>
-            <Icons.chevronRight width={14} height={14} fill={'#7e7e7eff'} />
-          </View>
-        </View>
-      </TouchableOpacity>
+        lesson={
+          {
+            topic: item.topic,
+            name: item.name,
+            icon: topicIconMap[item.topic] || Icons.basicLesson,
+            status: item.status
+          }
+        }
+        onPress={() => {
+          props?.navigation?.navigate('LessonDetail', { lesson: item })
+        }} />
     )
   }
 
