@@ -5,187 +5,15 @@ import { SvgProps } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import LinearGradient from "react-native-linear-gradient";
 import { LessonCard } from "../../shared/components";
-
-export interface Lesson {
-  name: string;
-  topic: string;
-  status: 'completed' | 'in-progress' | 'not-started';
-  units: Units[];
-}
-
-export interface Units {
-  name: string,
-  difficulty: 'hard' | 'medium' | 'easy',
-  items: { name: string, completed: boolean }[]
-}
+import { Lesson, getLessons } from "./../../types";
+import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
 
 interface LessonScreenProps {
   navigation?: any;
   lesson?: Lesson;
 }
 
-export const lessons: Lesson[] = [
-  {
-    name: "Lesson 1",
-    topic: "Basics of English",
-    status: "completed",
-    units: [
-      {
-        name: "Alphabet",
-        difficulty: "easy",
-        items: [
-          { name: "A to Z overview", completed: true },
-          { name: "Vowels", completed: true },
-          { name: "Consonants", completed: true },
-        ],
-      },
-      {
-        name: "Greetings",
-        difficulty: "easy",
-        items: [
-          { name: "Hello and Goodbye", completed: true },
-          { name: "How are you?", completed: true },
-          { name: "Introducing yourself", completed: true },
-        ],
-      },
-    ],
-  },
-  {
-    name: "Lesson 2",
-    topic: "Daily Conversations",
-    status: "in-progress",
-    units: [
-      {
-        name: "Shopping",
-        difficulty: "medium",
-        items: [
-          { name: "Asking for prices", completed: true },
-          { name: "Paying at the counter", completed: false },
-          { name: "Requesting help", completed: false },
-        ],
-      },
-      {
-        name: "Restaurants",
-        difficulty: "medium",
-        items: [
-          { name: "Ordering food", completed: true },
-          { name: "Asking for the bill", completed: false },
-          { name: "Special requests", completed: false },
-        ],
-      },
-    ],
-  },
-  {
-    name: "Lesson 3",
-    topic: "Travel and Directions",
-    status: "not-started",
-    units: [
-      {
-        name: "Airports",
-        difficulty: "hard",
-        items: [
-          { name: "Checking in", completed: false },
-          { name: "Boarding announcements", completed: false },
-          { name: "Customs and immigration", completed: false },
-        ],
-      },
-      {
-        name: "Directions",
-        difficulty: "hard",
-        items: [
-          { name: "Asking for directions", completed: false },
-          { name: "Reading a map", completed: false },
-          { name: "Public transport", completed: false },
-        ],
-      },
-    ],
-  },
-  {
-    name: "Lesson 4",
-    topic: "food",
-    status: "in-progress",
-    units: [
-      {
-        name: "Meals",
-        difficulty: "easy",
-        items: [
-          { name: "Breakfast vocabulary", completed: true },
-          { name: "Lunch and dinner", completed: false },
-          { name: "Snacks", completed: false },
-        ],
-      },
-      {
-        name: "Dining Out",
-        difficulty: "medium",
-        items: [
-          { name: "Restaurant phrases", completed: false },
-          { name: "Making reservations", completed: false },
-          { name: "Allergies and dietary needs", completed: false },
-        ],
-      },
-    ],
-  },
-  {
-    name: "Lesson 5",
-    topic: "family",
-    status: "completed",
-    units: [
-      {
-        name: "Family Members",
-        difficulty: "easy",
-        items: [
-          { name: "Parents and siblings", completed: true },
-          { name: "Extended family", completed: true },
-          { name: "In-laws", completed: true },
-        ],
-      },
-      {
-        name: "Family Life",
-        difficulty: "medium",
-        items: [
-          { name: "Daily routines", completed: true },
-          { name: "Celebrations", completed: true },
-          { name: "Traditions", completed: true },
-        ],
-      },
-    ],
-  },
-  {
-    name: "Lesson 6",
-    topic: "travel",
-    status: "in-progress",
-    units: [
-      {
-        name: "Accommodation",
-        difficulty: "medium",
-        items: [
-          { name: "Booking a hotel", completed: true },
-          { name: "Checking out", completed: false },
-          { name: "Asking for amenities", completed: false },
-        ],
-      },
-      {
-        name: "Transport",
-        difficulty: "hard",
-        items: [
-          { name: "Taking a taxi", completed: false },
-          { name: "Using the subway", completed: false },
-          { name: "Buying tickets", completed: false },
-        ],
-      },
-    ],
-  },
-];
-
-
 export default function LessonScreen(props: LessonScreenProps) {
-
-  const statusColorMap: { [key in Lesson['status']]: string } = {
-    'completed': '#4caf50',
-    'in-progress': '#ff9800',
-    'not-started': '#a70000',
-  };
-
   const topicIconMap: { [key in Lesson['topic']]: React.FC<SvgProps> } = {
     'basics': Icons.basicLesson,
     'food': Icons.foodLesson,
@@ -193,7 +21,7 @@ export default function LessonScreen(props: LessonScreenProps) {
     'family': Icons.familyLesson,
   };
 
-  const [lessonList, setLessonList] = useState<Lesson[]>(lessons);
+  const [lessonList, setLessonList] = useState<Lesson[]>(getLessons());
   const insets = useSafeAreaInsets();
 
   const renderListItem = (index: number, item: Lesson) => {

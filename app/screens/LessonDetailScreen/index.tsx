@@ -2,10 +2,9 @@ import { FlatList, ImageBackground, StyleSheet, Text, View } from "react-native"
 import React, { useState } from "react";
 import LinearGradient from "react-native-linear-gradient";
 import { Backgrounds, Icons } from '../../utils/icons';
-import { Lesson } from "../LessonScreen";
 import { Dropdown } from "react-native-element-dropdown";
 import { ProgressBar } from "../../shared/components";
-
+import { Lesson } from "../../types";
 interface LessonDetailScreenProps {
   Lesson?: Lesson
   route?: any;
