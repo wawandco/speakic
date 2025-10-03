@@ -4,7 +4,7 @@ import LinearGradient from "react-native-linear-gradient";
 import { Backgrounds, Icons } from '../../utils/icons';
 import { Lesson } from "../LessonScreen";
 import { Dropdown } from "react-native-element-dropdown";
-import { ProgressBar } from "../../shared/components/ProgressBar/ProgressBar";
+import { ProgressBar } from "../../shared/components";
 
 interface LessonDetailScreenProps {
   Lesson?: Lesson

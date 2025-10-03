@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 
-export const StatusBadge = ({ status }: { status: 'completed' | 'in-progress' | 'not-started' }) => {
+const StatusBadge = ({ status }: { status: 'completed' | 'in-progress' | 'not-started' }) => {
   const colorMap = {
     completed: '#4caf50',
     'in-progress': '#ff9800',
@@ -14,6 +14,8 @@ export const StatusBadge = ({ status }: { status: 'completed' | 'in-progress' | 
     </View>
   );
 };
+
+export default StatusBadge;
 
 const styles = StyleSheet.create({
   badge: {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
-export const ProgressBar = ({ progress, color }: { progress: number, color: string }) => {
+const ProgressBar = ({ progress, color }: { progress: number, color: string }) => {
   return (
     <View style={styles.container}>
       <Text style={[styles.label, { color: color }]}>{Math.round(progress * 100)}%</Text>
@@ -12,6 +12,8 @@ export const ProgressBar = ({ progress, color }: { progress: number, color: stri
     </View>
   );
 };
+
+export default ProgressBar;
 
 const styles = StyleSheet.create({
   container: {

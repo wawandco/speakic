@@ -1,8 +1,8 @@
 import React from 'react';
-import { Text, TouchableOpacity, View, StyleSheet } from 'react-native';
-import { StatusBadge } from '../StatusBadge/StatusBadge';
-import { SvgProps } from 'react-native-svg';
 import ChevronRightIcon from './chevron-right.svg';
+import StatusBadge from '../StatusBadge/StatusBadge';
+import { Text, TouchableOpacity, View, StyleSheet } from 'react-native';
+import { SvgProps } from 'react-native-svg';
 
 interface LessonCardProps {
   lesson: {
@@ -14,7 +14,7 @@ interface LessonCardProps {
   onPress: () => void;
 }
 
-export const LessonCard = (props: LessonCardProps) => {
+const LessonCard = (props: LessonCardProps) => {
   const { lesson, onPress } = props;
 
   const statusColorMap: { [key in 'completed' | 'in-progress' | 'not-started']: string } = {
@@ -41,6 +41,8 @@ export const LessonCard = (props: LessonCardProps) => {
     </TouchableOpacity>
   );
 };
+
+export default LessonCard;
 
 const styles = StyleSheet.create({
   card: {
