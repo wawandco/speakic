@@ -4,7 +4,7 @@ import { Icons } from '../../utils/icons';
 import { SvgProps } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import LinearGradient from "react-native-linear-gradient";
-import { LessonCard } from "../../components/LessonCard/LessonCard";
+import { LessonCard } from "../../shared/components/LessonCard/LessonCard";
 
 export interface Lesson {
   name: string;
